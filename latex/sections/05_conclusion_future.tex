@@ -1,0 +1,16 @@
+This paper presented \textbf{FixLink}, a trust-architected, highly localized B2B facility maintenance marketplace engineered specifically for the Nigerian commercial sector. 
+
+\subsection{Summary of Technical Achievements}
+By examining the structural barriers in Nigeria's commercial centers—specifically Lagos, Rivers, Oyo, and Abuja—we identified two primary frictions that stall B2B transactions: market fragmentation leading to severe asymmetric trust deficits, and transportation gridlocks rendering simple state-level geospatial searches ineffective. FixLink resolves these issues through a multi-tiered trust framework. By enforcing mandatory Corporate Affairs Commission (CAC) RC-number verification, drag-and-drop document uploads, and a granular state-to-LGA mapping matrix, FixLink ensures that corporate clients contract with verified, local, and legally recognized service providers.
+
+\subsection{Proposed Future Research and Engineering Directions}
+While our current release demonstrates major improvements in marketplace safety and matching accuracy, future engineering cycles will focus on expanding several features:
+
+\subsubsection{On-Platform Escrow Payment Systems}
+To address the out-of-band payment trust gap, we plan to implement a secure, automated digital escrow layer. Integrating local payment gateways (such as Paystack or Flutterwave) will let the platform secure funds during the quoting phase. When a corporate client accepts a bid, their capital is held in a secure trust wallet. Upon successful milestone completion, the funds are instantly released to the contractor, protecting both parties.
+
+\subsubsection{Automated Real-Time CAC API Integration}
+Currently, verifying a provider's CAC credentials requires manual administrator oversight via our secure Admin Panel, which can introduce processing delays. We are designing a real-time verification bridge that queries the Corporate Affairs Commission's public registry API immediately upon provider registration. This will automatically cross-reference the submitted RC-number against active/inactive business records and legal entity names, allowing for instant, automated onboarding.
+
+\subsubsection{Geographic Expansion and Edge Routing}
+While our current data models focus on Nigeria's primary commercial hubs, future scalability studies will expand our database schemas to encompass all 36 states and 774 Local Government Areas. This expansion will require deploying regional database caches closer to local edge nodes to maintain fast query response times for outer-tier regions.

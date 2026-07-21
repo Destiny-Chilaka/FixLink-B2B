@@ -1,0 +1,189 @@
+{
+  "users": [
+    {
+      "id": "u-comp1",
+      "email": "client@client.com",
+      "password": "password",
+      "role": "company",
+      "companyName": "Sterling Commercial Towers",
+      "industry": "Real Estate & Facility Ops",
+      "city": "Lagos",
+      "state": "Lagos",
+      "lga": "Ikeja"
+    },
+    {
+      "id": "u-comp2",
+      "email": "eko@ventures.com",
+      "password": "password",
+      "role": "company",
+      "companyName": "Eko Tech Ventures",
+      "industry": "Technology",
+      "city": "Lagos",
+      "state": "Lagos",
+      "lga": "Lekki Phase 1"
+    },
+    {
+      "id": "u-prov1",
+      "email": "provider@provider.com",
+      "password": "password",
+      "role": "provider",
+      "companyName": "Niger-Delta Generator & Power Specialist Ltd",
+      "cacNumber": "RC-1293849",
+      "cacDocumentName": "cac_cert_rc1293849.pdf",
+      "yearsInBusiness": 8,
+      "serviceCategories": [
+        "Generator Maintenance",
+        "Electrical"
+      ],
+      "coverageCities": [
+        "Lagos"
+      ],
+      "coverageStates": [
+        "Lagos"
+      ],
+      "coverageLgas": [
+        "Ikeja",
+        "Lekki Phase 1",
+        "Apapa",
+        "Victoria Island"
+      ],
+      "verified": true,
+      "description": "Premium industrial power and solar solution provider. Specializing in diesel generator overhaul, radiator flushing, and heavy grid installations.",
+      "portfolio": [
+        {
+          "photoUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=400",
+          "caption": "Diesel generator 250kVA load testing & oil filter swap"
+        },
+        {
+          "photoUrl": "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&q=80&w=400",
+          "caption": "Industrial electrical distribution panel wiring"
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 2
+    },
+    {
+      "id": "u-prov2",
+      "email": "eko@cleaning.com",
+      "password": "password",
+      "role": "provider",
+      "companyName": "Eko Premier Janitorial & Pest Control",
+      "cacNumber": "RC-9988112",
+      "cacDocumentName": "eko_clean_cac_status.png",
+      "yearsInBusiness": 3,
+      "serviceCategories": [
+        "Cleaning",
+        "Pest Control"
+      ],
+      "coverageCities": [
+        "Lagos"
+      ],
+      "coverageStates": [
+        "Lagos"
+      ],
+      "coverageLgas": [
+        "Lekki Phase 1",
+        "Victoria Island",
+        "Ikoyi"
+      ],
+      "verified": false,
+      "description": "High-end corporate cleaning, post-construction janitorial services, and comprehensive pest fumigation specialists in Southwest Nigeria.",
+      "portfolio": [],
+      "rating": 0,
+      "reviewCount": 0
+    },
+    {
+      "id": "u-admin",
+      "email": "admin@admin.com",
+      "password": "password",
+      "role": "admin",
+      "companyName": "FixLink Verification Board"
+    },
+    {
+      "id": "u-1784592084000",
+      "email": "dichilaka@gmail.com",
+      "password": "destiny@1",
+      "role": "company",
+      "companyName": "Chilax-Limited",
+      "industry": "Other",
+      "city": "Ikeja",
+      "state": "Lagos",
+      "lga": "Ikeja"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r-1",
+      "companyId": "u-comp1",
+      "companyName": "Sterling Commercial Towers",
+      "title": "Cummins 350kVA Backup Generator Overhaul",
+      "description": "Our backup diesel diesel generator (Cummins 350kVA) is showing severe exhaust smoke and losing compression under peak load. We need a professional overhaul including injector cleanup, piston rings inspection, and gasket replacement.",
+      "serviceCategory": "Generator Maintenance",
+      "propertyType": "office",
+      "propertySize": 2400,
+      "frequency": "one-off",
+      "budgetRange": "₦300,000 - ₦500,000",
+      "city": "Lagos",
+      "state": "Lagos",
+      "lga": "Ikeja",
+      "preferredStartDate": "2026-07-20",
+      "quoteDeadline": "2026-07-15",
+      "status": "open"
+    },
+    {
+      "id": "r-2",
+      "companyId": "u-comp1",
+      "companyName": "Sterling Commercial Towers",
+      "title": "Bi-Weekly Corporate Deep Cleaning & Pest Treatment",
+      "description": "Looking for a facility management partner to handle deep cleaning of 3 office floors and bi-weekly pest fumigation. Service must be executed over the weekend to minimize operational disruption.",
+      "serviceCategory": "Cleaning",
+      "propertyType": "office",
+      "propertySize": 1800,
+      "frequency": "weekly",
+      "budgetRange": "₦150,000 - ₦250,000",
+      "city": "Lagos",
+      "state": "Lagos",
+      "lga": "Lekki Phase 1",
+      "preferredStartDate": "2026-07-12",
+      "quoteDeadline": "2026-07-09",
+      "status": "quoting"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "q-1",
+      "requestId": "r-2",
+      "providerId": "u-prov2",
+      "providerName": "Eko Premier Janitorial & Pest Control",
+      "providerRating": 0,
+      "price": 195000,
+      "priceType": "monthly",
+      "message": "We can comfortably execute the corporate cleaning and pest disinfection every Saturday. Our team uses certified non-toxic chemicals and industrial scrubbers. This pricing covers all materials, machinery, and sanitizers.",
+      "proposedStartDate": "2026-07-12",
+      "status": "pending",
+      "requiresInspection": true
+    }
+  ],
+  "contracts": [],
+  "chatMessages": [
+    {
+      "id": "m-1",
+      "requestId": "r-2",
+      "senderId": "u-prov2",
+      "senderName": "Eko Premier Janitorial & Pest Control",
+      "text": "Hello Sterling Towers Team. We submitted our quote for the Saturday office deep cleaning. Let us know if we can schedule a quick site survey this week.",
+      "timestamp": "2026-07-06T18:00:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "providerId": "u-prov1",
+      "companyId": "u-comp2",
+      "companyName": "Eko Tech Ventures",
+      "rating": 5,
+      "comment": "Superb work on our main power grid system! Kept to schedule and solved a long-standing grounding issue that other providers couldn't fix.",
+      "createdAt": "2026-06-15T10:00:00.000Z"
+    }
+  ]
+}

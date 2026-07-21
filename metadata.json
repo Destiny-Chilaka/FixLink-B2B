@@ -1,0 +1,6 @@
+{
+  "name": "FixLink",
+  "description": "Two-sided facility maintenance marketplace in Nigeria connecting private companies with verified service providers for HVAC, generator maintenance, security, and cleaning.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

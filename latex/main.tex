@@ -1,0 +1,117 @@
+%% =========================================================================
+%% FixLink Academic Monograph & Technical Report Template
+%% Compatible with Overleaf and LaTeX standard compilers (e.g., pdfLaTeX)
+%% Target Class: IEEEtran Journal Style (configured for standard two-column layout)
+%% =========================================================================
+
+\documentclass[10pt,journal,twocolumn]{IEEEtran}
+
+% --- Core System Packages ---
+\usepackage[utf8]{inputenc}       % Safe UTF-8 input encoding
+\usepackage[T1]{fontenc}          % Standard font rendering
+\usepackage{times}                % Force Times New Roman font family as requested
+\renewcommand{\sfdefault}{\rmdefault} % Force Times New Roman for sans-serif elements like headings, captions, and title
+
+% --- Page Layout & Spacing ---
+\usepackage{geometry}             % Page layout control
+\geometry{letterpaper, margin=0.75in} % Standard IEEE double-column margin spacing
+
+% --- Graphics & Visuals ---
+\usepackage{graphicx}             % Inclusion of PNG/JPG/PDF graphics
+\usepackage{xcolor}               % Advanced color rendering
+\usepackage{booktabs}             % Publication-quality tables
+\usepackage{array}                % Advanced table array structures
+\usepackage{amsmath,amssymb}      % Advanced mathematical formatting
+
+% --- Custom Color Declarations (Theme-aligned to FixLink UI) ---
+\definecolor{brandamber}{HTML}{D97706}
+\definecolor{branddark}{HTML}{1E293B}
+\definecolor{codegreen}{HTML}{059669}
+\definecolor{codegray}{HTML}{64748B}
+\definecolor{codepurple}{HTML}{7C3AED}
+\definecolor{backcolour}{HTML}{F8FAFC}
+
+% --- Code Listing Configuration (listings) ---
+\usepackage{listings}
+\lstdefinestyle{fixlinkcode}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{brandamber}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{backcolour!80!branddark}
+}
+\lstset{style=fixlinkcode}
+
+% --- References & Hyperlinks ---
+\usepackage{cite}                 % IEEE reference handling
+\usepackage[colorlinks=true, linkcolor=branddark, citecolor=brandamber, urlcolor=brandamber]{hyperref}
+
+% --- Metadata Declarations ---
+\title{FixLink: A Trust-Architected, LGA-Mapped B2B Facility Maintenance Marketplace for Nigeria}
+
+\author{
+    \IEEEauthorblockN{Technical Monograph \& Project Thesis} \\
+    \IEEEauthorblockA{
+        Department of Software Engineering \\
+        FixLink Development Team \\
+        Email: dichilaka@gmail.com
+    }
+}
+
+\begin{document}
+
+\maketitle
+
+% --- Front Matter (Abstract) ---
+\begin{abstract}
+This technical thesis explores the development, architectural design, and deployment of \textbf{FixLink}, a trust-architected, highly localized Business-to-Business (B2B) facility maintenance marketplace engineered specifically for the Nigerian commercial landscape. The Nigerian commercial sector faces massive inefficiencies due to a highly fragmented artisan and contractor market, severe asymmetric trust deficits, and lack of geographical scoping tools. To bridge this trust gap, FixLink implements a multi-tiered validation model integrating formal Corporate Affairs Commission (CAC) business registration vetting, drag-and-drop status certificate document uploads, and granular Local Government Area (LGA) coverage mapping. Deploying a state-of-the-art stack comprising React/Next.js for reactive, localized client interfaces and a robust Express/Node.js backend with atomic transaction capabilities, FixLink establishes verified, legally recognized contractual bonds between corporate entities and approved maintenance vendors. By analyzing the operational constraints of key commercial states including Lagos, Rivers, Oyo, and Abuja, this paper provides a complete technical reference for building regional B2B service marketplaces. We examine structural design patterns, relational index schemas, transaction safety under unstable local networking environments, and deployment pipelines utilizing Vercel's global edge network.
+\end{abstract}
+
+\begin{IEEEkeywords}
+B2B Marketplaces, Facility Maintenance, Trust Architectures, Regional LGA Mapping, Corporate Affairs Commission (CAC), Nigeria, Node.js, Next.js, Vercel Serverless.
+\end{IEEEkeywords}
+
+% --- I. Introduction ---
+\section{Introduction}
+\label{sec:intro}
+\input{sections/01_introduction.tex}
+
+% --- II. Related Works ---
+\section{Related Works}
+\label{sec:related_works}
+\input{sections/02_related_works.tex}
+
+% --- III. Methodology ---
+\section{Methodology}
+\label{sec:methodology}
+\input{sections/03_methodology.tex}
+
+% --- IV. Result and Discussion ---
+\section{Result and Discussion}
+\label{sec:results}
+\input{sections/04_result_discussion.tex}
+
+% --- V. Conclusion and Future Works ---
+\section{Conclusion and Future Works}
+\label{sec:conclusion}
+\input{sections/05_conclusion_future.tex}
+
+% --- References ---
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

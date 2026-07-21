@@ -1,0 +1,201 @@
+This chapter details the methodology, technical specifications, structural design, and engineering implementation of FixLink. It covers system requirements, database entities, frontend/backend engineering details, version control systems, continuous hosting architectures, security vetting, and validation protocols.
+
+\subsection{System Requirements and Specifications}
+To establish a high-trust marketplace, we translate commercial constraints into technical software specifications.
+
+\subsubsection{Functional Requirements}
+The platform must support two primary user classes: Corporate Clients and Verified Service Providers.
+\begin{itemize}
+    \item \textbf{Dual Role Portal:} Centralized authentication portal dividing users into `company` or `provider` roles.
+    \item \textbf{Vetting Onboarding:} Providers must register their Corporate Affairs Commission (CAC) RC-number, operational years, and upload an official status certificate. The account is marked `pending verification` until manual admin validation.
+    \item \textbf{Operational Bound Definition:} Providers must specify their coverage Local Government Areas (LGAs) within their selected state to map operational boundaries.
+    \item \textbf{Service Inquiries:} Clients can publish comprehensive facility requests specifying category, property size (in sqm), preferred start dates, budget, state, LGA, and neighborhood.
+    \item \textbf{Granular Directory Filtering:} Users can filter active requests and providers by category, state, and specific operational LGA.
+    \item \textbf{Inspection-Aware Bidding:} Verified providers can bid on inquiries, choosing pricing structures (fixed or monthly retainer), exact price, start date, and a flag indicating if a physical on-site pre-inspection is required.
+\end{itemize}
+
+% --- PLACEHOLDER IMAGE 3 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: CORPORATE CLIENT WORKSPACE DASHBOARD] \\ \vspace{0.2cm} \textmd{Insert a screenshot of the main Corporate Client Workspace Dashboard. It should show active maintenance inquiries, current bid counts, status tags (e.g., 'Open', 'Awarded'), and primary buttons for 'Post New Facility Inquiry'.} \vspace{1.2cm}}}
+    \caption{FixLink Corporate Client Workspace and Inquiry Tracking Dashboard}
+    \label{fig:screenshot_client_dashboard}
+\end{figure}
+
+\subsubsection{Non-Functional Requirements}
+\begin{itemize}
+    \item \textbf{Execution Safety:} Private credentials (session signing secrets, database credentials) must never be compiled or shipped to the browser.
+    \item \textbf{Responsive UI Performance:} Dynamic page transitions and search query results must return in less than 1.5 seconds.
+    \item \textbf{Mobile Optimization:} The interface must scale across mobile devices, supporting on-site technicians accessing bids on-the-go.
+\end{itemize}
+
+\subsection{Architecture and High-Level Design}
+FixLink uses a decoupled, full-stack, model-view-controller (MVC) architecture, with the frontend React interface interacting with a secure Node.js backend.
+
+% --- PLACEHOLDER IMAGE 4 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: SYSTEM TOPOLOGY AND ARCHITECTURE FLOWCHART] \\ \vspace{0.2cm} \textmd{Insert a system architecture diagram here. This should display the user interaction flow from Next.js, through Express API route proxies, down to the transaction database layer with security middleware filters.} \vspace{1.2cm}}}
+    \caption{System Topology and Architectural Logic Flowchart}
+    \label{fig:architecture_topology}
+\end{figure}
+
+\subsubsection{Relational Entity Database Schema}
+The platform maps relational references between entities, as outlined in Table~\ref{tab:logical_entities}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Relational Database Schema Fields and Data Types}
+    \label{tab:logical_entities}
+    \begin{tabular}{lll p{4.2cm}}
+        \toprule
+        \textbf{Table} & \textbf{Field} & \textbf{Type} & \textbf{Validation Constraint / Role} \\
+        \midrule
+        \textbf{Users} & id & String & Primary Key (UUID) \\
+                      & email & String & Unique key, standard regex email check \\
+                      & role & Enum & `company` or `provider` \\
+                      & verified & Boolean & Default: `false` for providers \\
+                      & cacNumber & String & Optional (Required for providers) \\
+                      & selectedLgas & Array & List of coverage districts \\
+        \midrule
+        \textbf{Requests} & id & String & Primary Key \\
+                          & companyId & String & Foreign Key $\rightarrow$ Users.id \\
+                          & lga & String & Selected geographic district \\
+                          & status & Enum & `open`, `quoting`, `awarded` \\
+        \midrule
+        \textbf{Quotes} & id & String & Primary Key \\
+                        & providerId & String & Foreign Key $\rightarrow$ Users.id (Verified only) \\
+                        & requestId & String & Foreign Key $\rightarrow$ Requests.id \\
+                        & requiresInspection & Boolean & On-site diagnostics required flag \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- PLACEHOLDER IMAGE 5 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: DATABASE ENTITY-RELATIONSHIP DIAGRAM (ERD)] \\ \vspace{0.2cm} \textmd{Insert a relational database entity-relationship diagram here. Display cardinality links (1-to-many, many-to-1) connecting Users, ServiceRequests, Quotes, and Contracts with explicit foreign key constraints.} \vspace{1.2cm}}}
+    \caption{FixLink Relational Entity-Relationship Diagram (ERD)}
+    \label{fig:database_erd}
+\end{figure}
+
+\subsubsection{Atomic Bid Acceptance Transaction Logic}
+When a client accepts a bid, the backend executes an atomic operation. Let $R$ be the service request, $Q_{selected}$ be the accepted quote, and $\mathbf{Q}_{others}$ be all other quotes submitted for $R$.
+\begin{align}
+    R.\text{status} &\leftarrow \text{``awarded''} \\
+    Q_{selected}.\text{status} &\leftarrow \text{``accepted''} \\
+    \forall q \in \mathbf{Q}_{others}: q.\text{status} &\leftarrow \text{``rejected''}
+\end{align}
+This state transition is fully encapsulated in a database transaction block, rolling back all operations if any sub-step fails.
+
+\subsection{Frontend Implementation Detail: Next.js Stack}
+The frontend interface leverages Next.js and React to manage local components, responsive design layouts, dynamic state picker linkage, and multi-select tags.
+
+\subsubsection{Dynamic Linked state/LGA Picker}
+To prevent logistical mismatching, we implement linked selection state boxes. When a user selects a State (e.g., Lagos, Abuja FCT, Rivers, Oyo), the secondary Local Government Area (LGA) dropdown automatically displays only the corresponding districts.
+
+\begin{lstlisting}[language=HTML, caption=Linked State-to-LGA Picker UI Implementation]
+export const NIGERIAN_LOCATIONS: Record<string, string[]> = {
+  "Lagos": ["Ikeja", "Lekki Phase 1", "Victoria Island", "Ikoyi", "Surulere"],
+  "Abuja FCT": ["Garki", "Wuse", "Maitama", "Asokoro", "Gwarinpa"],
+  "Rivers": ["Port Harcourt City", "Obio-Akpor", "Eleme"],
+  "Oyo": ["Ibadan North", "Ibadan South", "Ibadan Southwest"]
+};
+\end{lstlisting}
+
+% --- PLACEHOLDER IMAGE 6 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: SERVICE INQUIRY POST FORM WITH LGA SELECTOR] \\ \vspace{0.2cm} \textmd{Insert a screenshot of the 'Post Service Inquiry' page here. Highlight the linked state/LGA selector dropdowns, property size field (sqm), preferred start date, and neighborhood details inputs.} \vspace{1.2cm}}}
+    \caption{Dynamic Linked LGA Selection and Property Details Post Form UI}
+    \label{fig:screenshot_post_form}
+\end{figure}
+
+\subsubsection{Drag-and-Drop File Upload for CAC Certificates}
+To streamline the onboarding of verified contractors, we built a custom file drag zone. It captures the file stream, checks constraints (file size under 10MB, acceptable formats like PDF/PNG/JPG), and binds the file metadata to the signup payload.
+
+% --- PLACEHOLDER IMAGE 7 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: PROVIDER REGISTRATION AND DRAG-AND-DROP CAC ZONE] \\ \vspace{0.2cm} \textmd{Insert a screenshot of the Provider Registration Form. Focus on the draggable dashed upload zone for CAC certificates, displaying the success feedback label and the name of the uploaded document (e.g., 'CAC_Status_Certificate_RC_1293849.pdf').} \vspace{1.2cm}}}
+    \caption{Service Provider Sign Up and Draggable CAC File Upload Zone UI}
+    \label{fig:screenshot_provider_signup}
+\end{figure}
+
+\subsection{Backend and Database Engineering: Node.js}
+The backend server runs Express, handling secure routing, session validation, and database operations.
+
+\subsubsection{Preventing Duplicate Bids with Compound Unique Constraints}
+To protect the integrity of the bidding pool, we enforce compound unique constraints. If a provider tries to submit multiple bids for a single inquiry, the server rejects the request with a conflict code, as shown in Listing~\ref{lst:compound_check}.
+
+\begin{lstlisting}[language=Java, label=lst:compound_check, caption=Enforcing Unique Compound index Constraints on Service Bids]
+// Check if quote already exists for compound index [providerId + requestId]
+const existingBid = db.quotes.find(
+  q => q.providerId === currentUserId && q.requestId === targetRequestId
+);
+
+if (existingBid) {
+  return res.status(409).json({
+    status: "error",
+    code: "DUPLICATE_BID",
+    message: "A proposal bid has already been filed by your corporate account for this inquiry."
+  });
+}
+\end{lstlisting}
+
+% --- PLACEHOLDER IMAGE 8 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: PROVIDER BIDDING WORKSPACE] \\ \vspace{0.2cm} \textmd{Insert a screenshot of the Contractor Proposal Workspace. Display the custom bidding calculator, the price type selector (Fixed/Monthly), and highlight the 'Requires Physical Site Inspection' checkbox and info bubble.} \vspace{1.2cm}}}
+    \caption{Provider Bidding Workspace and Site Inspection Toggle UI}
+    \label{fig:screenshot_bidding_workspace}
+\end{figure}
+
+\subsection{Complete Version Control and Git Workflow}
+FixLink maintains code stability using a GitFlow branching model:
+\begin{itemize}
+    \item \textbf{main:} Represents production-level releases. Only stable code is merged here.
+    \item \textbf{dev:} The main staging/integration branch where new feature pull requests are collected.
+    \item \textbf{feature/*:} Ephemeral branches for local feature updates (e.g., `feature/lga-picker`, `feature/cac-uploader`).
+\end{itemize}
+All commits must follow Conventional Commit messages (e.g., `feat(ui): add dynamic LGA list picker`). Merge conflicts are resolved locally on feature branches by pulling upstream changes before final merging.
+
+\subsection{Continuous Integration and Hosting Infrastructure: Vercel}
+The application uses Vercel's global edge network integrated directly with our GitHub repository to manage continuous delivery.
+\begin{itemize}
+    \item \textbf{Continuous Builds:} Every commit triggers an automated, isolated build. If TypeScript checks fail, the build is blocked, preventing broken staging environments.
+    \item \textbf{Production Release:} Merges to `main` trigger global optimization passes and update the production deployment.
+\end{itemize}
+
+\subsection{Verification and Security Architecture}
+The core value proposition of FixLink is its trust architecture.
+
+\subsubsection{Corporate Affairs Commission Verification Pipeline}
+When a contractor registers, their account is initialized in a locked, `unverified` state. They can browse requests but are blocked from submitting proposal bids. The system administrator accesses a locked, secure Admin Panel to review the submitted CAC number, operational history, and download the uploaded CAC certificate. Once verified, the admin toggles their status, unlocking full platform bidding.
+
+% --- PLACEHOLDER IMAGE 9 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: ADMIN VERIFICATION CONTROL PANEL] \\ \vspace{0.2cm} \textmd{Insert a screenshot of the Admin Verification Control Panel. It should show a table of pending service providers with their registered CAC Numbers, years in business, and links to 'Download uploaded CAC PDF file', alongside 'Approve Verification' and 'Flag account' buttons.} \vspace{1.2cm}}}
+    \caption{Admin Verification Portal and Contractor Vetting Controls UI}
+    \label{fig:screenshot_admin_panel}
+\end{figure}
+
+\subsection{Testing, Quality Assurance, and System Validation}
+We perform automated unit testing of core matching logic alongside manual integration checks. Unit test suites verify that LGA and category queries return matching records under various filter scenarios. Furthermore, we simulate unstable mobile network states in development environments to verify that image uploads and form submissions remain robust under poor latency conditions.
+
+% --- PLACEHOLDER IMAGE 10 ---
+\begin{figure}[htbp]
+    \centering
+    \color{branddark}
+    \framebox[\linewidth]{\parbox{0.9\linewidth}{\centering \bfseries \vspace{1.2cm} [IMAGE PLACEHOLDER: ACTIVE CONTRACT MILESTONE AND BID TRACKING UI] \\ \vspace{0.2cm} \textmd{Insert a screenshot showing a completed bid transaction page. It should show a corporate client viewing a list of bids submitted for their project, highlighting the accepted bid, the associated contract status (e.g., 'Awarded'), and the physical site-inspection status tags.} \vspace{1.2cm}}}
+    \caption{Active Contract Milestone Tracking and Bid Acceptance Feedback UI}
+    \label{fig:screenshot_contract_milestones}
+\end{figure}

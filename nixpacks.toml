@@ -1,0 +1,14 @@
+# nixpacks.toml - Forces Railway to build and run the application correctly
+
+[providers]
+node = {}
+
+[phases.install]
+cmds = ["npm install"]
+
+[phases.build]
+dependsOn = ["install"]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm run start"

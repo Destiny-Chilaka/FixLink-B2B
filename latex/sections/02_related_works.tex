@@ -1,0 +1,82 @@
+Analyzing similar digital marketplaces allows us to contextualize FixLink’s architectural improvements. To understand the current operational landscape and locate critical architectural gaps, we analyze seven prominent local and global digital platforms that facilitate services.
+
+\subsection{Analysis of Existing Service Platforms}
+
+\subsubsection{Jiji Nigeria}
+Jiji is the largest peer-to-peer (C2C) classifieds platform in Nigeria, letting freelancers and small workshops list their maintenance services (e.g., plumbing, electrical) in public directories \cite{JijiNigeria2026}. However, Jiji operates as a general-purpose, low-trust listing board.
+\begin{itemize}
+    \item \textbf{The Gap:} Anyone can list a service without proving company registration. There is no vetting of Corporate Affairs Commission (CAC) status, no document upload verification, and no secure, on-platform structured bidding or contractual system. It is highly vulnerable to financial fraud and contractor impersonation.
+\end{itemize}
+
+\subsubsection{Wesabi}
+Wesabi is a specialized Nigerian digital platform connecting residential and individual consumers with vetted local artisans (plumbers, electricans, carpenters) in urban centers like Lagos and Abuja \cite{Wesabi2026}.
+\begin{itemize}
+    \item \textbf{The Gap:} Wesabi focuses on B2C, residential, small-scale task matching. It lacks B2B enterprise capabilities, such as multi-variable corporate bidding, support for complex property sizes (sqm), corporate invoices, or structural site-inspection workflows required by corporate facility managers.
+\end{itemize}
+
+\subsubsection{Eden Life}
+Eden Life is a high-end Nigerian tech platform providing automated domestic and property services (cooking, cleaning, laundry, basic property checks) in Lagos, designed as a subscription-based home-concierge model \cite{EdenLife2026}.
+\begin{itemize}
+    \item \textbf{The Gap:} Eden Life operates an asset-heavy, standardized, residential subscription model. It does not support a multi-vendor competitive marketplace, nor does it handle specialized industrial facilities (e.g., HVAC chillers, industrial power plants) that require custom, one-off engineering bidding.
+\end{itemize}
+
+\subsubsection{TaskRabbit}
+TaskRabbit is a mature, globally recognized Western peer-to-peer (C2C) gig marketplace connecting consumers with local ``taskers'' for home repairs and assembly \cite{TaskRabbit2026}.
+\begin{itemize}
+    \item \textbf{The Gap:} TaskRabbit relies on simple straight-line GPS coordinate radii for dispatch, which fails under Nigerian infrastructural bottlenecks. Furthermore, it assumes an informal economy where contractors are sole proprietors rather than legally recognized corporate entities, making it legally incompatible with Nigerian CAMA requirements for corporate contract bidding.
+\end{itemize}
+
+\subsubsection{Angi (Angie's List)}
+Angi is a massive US-centric contractor directory providing detailed review boards, lead generation, and pricing estimators for home improvement projects \cite{Angi2026}.
+\begin{itemize}
+    \item \textbf{The Gap:} Angi functions primarily as a marketing directory that sells client leads to contractors. It does not host the actual bidding transaction, nor does it handle localized logistical administrative boundaries (LGAs) or legal verification criteria mandated by the Nigerian CAC.
+\end{itemize}
+
+\subsubsection{OLX Nigeria (Historical Classifieds)}
+OLX operated as a major classifieds platform in Nigeria before merging its local operations into Jiji. It let technicians post contact info for plumbing, generator fixing, and roofing.
+\begin{itemize}
+    \item \textbf{The Gap:} Like Jiji, OLX suffered from a total lack of institutional trust, with zero verification of business registrations, zero service-matching filters beyond state boundaries, and severe risks of payment fraud.
+\end{itemize}
+
+\subsubsection{Jumia Services / Jumia Food}
+Jumia Services operates as the logistics and delivery engine of Jumia (Africa's largest e-commerce platform), coordinating third-party courier dispatch.
+\begin{itemize}
+    \item \textbf{The Gap:} Jumia Services is engineered exclusively for standard e-commerce retail package delivery and food dispatch. It has no capabilities to handle customized service quotes, project milestones, or technical pre-inspection requests.
+
+\end{itemize}
+
+% --- PLACEHOLDER IMAGE 2 ---
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{marketplace_comparison_diagram.jpg}
+    \caption{Visual Service Taxonomy Mapping: Directory Sites vs. FixLink Trust Architecture}
+    \label{fig:platform_taxonomy}
+\end{figure}
+
+\subsection{Synthesis and the FixLink Architectural Gap Solution}
+As detailed in Table~\ref{tab:comparison_matrix}, existing platforms leave corporate facility managers with two unfavorable choices: using unverified classified directories (exposing themselves to heavy fraud and quality risks) or attempting to source contractors via expensive, slow offline consulting procurement.
+
+FixLink bridges this gap by engineering a specialized B2B framework that introduces:
+\begin{enumerate}
+    \item \textbf{Mandatory Institutional Vetting:} Bridging CAMA regulatory standards with software verification by enforcing CAC RC-number submissions and certificate file reviews.
+    \item \textbf{LGA Operational Scoping:} Ensuring logistics-feasible matching.
+    \item \textbf{Pre-Inspection-Aware Bids:} Standardizing site diagnostics prior to contract finalization.
+\end{enumerate}
+
+\begin{table*}[htbp]
+    \centering
+    \caption{Feature and Architectural Comparison Matrix}
+    \label{tab:comparison_matrix}
+    \begin{tabular}{l p{2.2cm} p{2.2cm} p{2.2cm} p{2.2cm} p{2.2cm} p{2.5cm}}
+        \toprule
+        \textbf{Platform} & \textbf{Target Client} & \textbf{Vetting Model} & \textbf{Geospatial Matching} & \textbf{Pricing Model} & \textbf{Payment Flow} & \textbf{B2B Suitability} \\
+        \midrule
+        \textbf{Jiji Nigeria} & Consumer & None (Unverified) & Flat State Level & Peer Negotiation & Cash/Direct Transfer & Highly Unsuitable \\
+        \textbf{Wesabi} & Consumer & Informal Phone Call & City / Area List & Fixed Commission & Platform Escrow & Low (Consumer Focus) \\
+        \textbf{Eden Life} & Consumer & Internal Staff Vetting & Standardized Nodes & Fixed Subscription & Platform Wallet & Low (Residential Only) \\
+        \textbf{TaskRabbit} & Consumer & ID check (US only) & GPS / Radius & Hourly Bidding & Platform Card Payment & Low (Sole Proprietor) \\
+        \textbf{Angi} & Consumer / Business & Self-Declaration & Postal Code Radius & Fixed Estimates & Off-Platform & Moderate (Lead Gen Only) \\
+        \textbf{FixLink} & \textbf{Enterprise B2B} & \textbf{CAC Number \& Status Doc Upload} & \textbf{Granular Linked LGA Matrix} & \textbf{Custom Quote \& Pre-Inspection Check} & \textbf{Structured Invoicing / Bank Ledger} & \textbf{Optimal (Corporate-Native)} \\
+        \bottomrule
+    \end{tabular}
+\end{table*}
